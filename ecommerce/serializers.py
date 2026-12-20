@@ -97,19 +97,3 @@ class PaymentSerializer(serializers.ModelSerializer):
         model = Payment
         fields = '__all__'
 
-class RegisterSerializer(serializers.ModelSerializer):
-    password = serializers.CharField(write_only=True, min_length=8)
-
-    class Meta:
-        model = Customer
-        fields = ['id', 'name', 'email', 'phone_number', 'password']
-
-    @transaction.atomic
-    def create(self, validated_data):
-        password = validated_data.pop('password')
-        user = User.objects.create_user(
-            username=validated_data['email'],
-            email=validated_data['email'],
-            password=password,
-        )
-        return Customer.objects.create(user=user, **validated_data)

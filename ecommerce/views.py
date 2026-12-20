@@ -1,5 +1,6 @@
 from django.db.models import ProtectedError
 from rest_framework.decorators import api_view
+from rest_framework.permissions import *
 from rest_framework import status
 from rest_framework.response import Response
 
@@ -11,8 +12,7 @@ from .serializers import (
     CustomerSerializer, AddressSerializer, CategorySerializer,
     BrandSerializer, ProductSerializer, ProductVariantSerializer,
     CouponSerializer, CartSerializer, CartItemSerializer,
-    OrderSerializer, OrderItemSerializer, PaymentSerializer,
-    RegisterSerializer)
+    OrderSerializer, OrderItemSerializer, PaymentSerializer)
 
 
 def not_found():
@@ -75,18 +75,6 @@ def handle_crud(request, model, serializer_class, pk=None):
                 status=status.HTTP_409_CONFLICT
             )
         return Response(status=status.HTTP_204_NO_CONTENT)
-
-@api_view(['POST'])
-def register(request):
-    serializer = RegisterSerializer(data=request.data)
-
-    if serializer.is_valid():
-        customer = serializer.save()
-        return Response(
-            {'token': customer.user.auth_token.key, 'customer': serializer.data},
-            status=status.HTTP_201_CREATED)
-
-    return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
 @api_view(['GET', 'POST', 'PUT', 'DELETE'])
 def customers(request, pk=None):

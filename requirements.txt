@@ -6,14 +6,9 @@ drf-spectacular==0.30.0
 inflection==0.6.1
 jsonschema==4.26.0
 jsonschema-specifications==2025.9.1
-numpy==2.5.5
-opencv-python==5.1.0.95
-pillow==13.0.0
 PyYAML==6.0.5
 referencing==0.37.0
-rembg==2.0.87
 rpds-py==2026.9.1
 sqlparse==0.6.1
 tzdata==2026.6
 uritemplate==4.2.0
-uv==0.13.9

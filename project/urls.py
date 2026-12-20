@@ -10,7 +10,6 @@ from drf_spectacular.views import (
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('api/register/', views.register),
     path('api/token/', obtain_auth_token),
     path('api/customers/', views.customers),
     path('api/customers/<int:pk>/', views.customers),
